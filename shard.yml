@@ -1,0 +1,9 @@
+name: garnet-lottie-scene
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+dependencies:
+  garnet-lottie:
+    path: ../lottie
+  garnet-scene:
+    path: ../scene
