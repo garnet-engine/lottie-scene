@@ -4,6 +4,8 @@ crystal: ">= 1.19.1"
 license: MIT
 dependencies:
   garnet-lottie:
-    path: ../lottie
+    github: garnet-engine/lottie
+    branch: main
   garnet-scene:
-    path: ../scene
+    github: garnet-engine/scene
+    branch: main
