@@ -2,7 +2,7 @@ require "spec"
 require "../src/garnet-lottie-scene"
 
 it "publishes a sought frame while paused and returns only markers crossed during playback" do
-  doc = Garnet::Lottie::Document.parse(File.read("#{__DIR__}/../../lottie/spec/fixtures/translation.json"))
+  doc = Garnet::Lottie::Document.parse(File.read(["#{__DIR__}/../lib/garnet-lottie/spec/fixtures/translation.json", "#{__DIR__}/../../lottie/spec/fixtures/translation.json"].find { |path| File.exists?(path) } || "#{__DIR__}/../../lottie/spec/fixtures/translation.json"))
   world = Garnet::World.new
   actor = world.create
   player = doc.instantiate(:loop)
@@ -21,7 +21,7 @@ it "publishes a sought frame while paused and returns only markers crossed durin
 end
 
 it "dispatches scheduled loop markers after publishing the sampled picture" do
-  doc = Garnet::Lottie::Document.parse(File.read("#{__DIR__}/../../lottie/spec/fixtures/translation.json"))
+  doc = Garnet::Lottie::Document.parse(File.read(["#{__DIR__}/../lib/garnet-lottie/spec/fixtures/translation.json", "#{__DIR__}/../../lottie/spec/fixtures/translation.json"].find { |path| File.exists?(path) } || "#{__DIR__}/../../lottie/spec/fixtures/translation.json"))
   world = Garnet::World.new
   actor = world.create
   player = doc.instantiate(:loop)

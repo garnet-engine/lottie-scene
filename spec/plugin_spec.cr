@@ -3,7 +3,7 @@ require "../src/garnet-lottie-scene"
 
 describe Garnet::Lottie::Scene::Plugin do
   it "plays every Composition, republishes changed drawings and emits markers" do
-    doc = Garnet::Lottie::Document.parse(File.read("#{__DIR__}/../../lottie/spec/fixtures/translation.json"))
+    doc = Garnet::Lottie::Document.parse(File.read(["#{__DIR__}/../lib/garnet-lottie/spec/fixtures/translation.json", "#{__DIR__}/../../lottie/spec/fixtures/translation.json"].find { |path| File.exists?(path) } || "#{__DIR__}/../../lottie/spec/fixtures/translation.json"))
     world = Garnet::World.new
     world.add_plugin(Garnet::Lottie::Scene::Plugin.new)
     track = Garnet::Animation::EventTrack.new([Garnet::Animation::Marker.new(0.25.seconds, "beat")])
