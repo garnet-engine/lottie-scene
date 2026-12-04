@@ -17,7 +17,7 @@ it "publishes a sought frame while paused and returns only markers crossed durin
   binding.advance(2.seconds, events).map(&.value).should eq(["beat", "beat"])
   binding.install(world.schedule)
   world.schedule.advance(0.125_f32)
-  player.timeline.time.get.should eq(0.625.seconds)
+  player.timeline.time.should eq(0.625.seconds)
 end
 
 it "dispatches scheduled loop markers after publishing the sampled picture" do
@@ -29,7 +29,7 @@ it "dispatches scheduled loop markers after publishing the sampled picture" do
   track = Garnet::Animation::EventTrack.new([Garnet::Animation::Marker.new(0.5.seconds, "cue")])
   calls = [] of String
   binding.install(world.schedule, track) do |marker|
-    actor[Garnet::Graphics::Components::Picture].drawing.should be(player.drawing.get)
+    actor[Garnet::Graphics::Components::Picture].drawing.should be(player.drawing)
     calls << marker.value
   end
   binding.seek(0.75.seconds)

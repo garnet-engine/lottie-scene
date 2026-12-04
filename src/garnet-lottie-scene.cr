@@ -44,8 +44,8 @@ module Garnet::Lottie::Scene
     end
 
     def build(world : Garnet::World) : Nil
-      world.on_add(Composition) { |entity, composition| Scene.sync(entity, composition.player.drawing.get) }
-      world.query(Composition) { |entity, composition| Scene.sync(entity, composition.player.drawing.get) }
+      world.on_add(Composition) { |entity, composition| Scene.sync(entity, composition.player.drawing) }
+      world.query(Composition) { |entity, composition| Scene.sync(entity, composition.player.drawing) }
       world.schedule.add(@phase, @order, name: "lottie.animate") { |w, seconds| animate(w, seconds) }
     end
 
@@ -61,7 +61,7 @@ module Garnet::Lottie::Scene
         end
       end
       world.query(Composition, Garnet::Mut(Graphics::Components::Picture)) do |_, composition, picture|
-        drawing = composition.player.drawing.get
+        drawing = composition.player.drawing
         picture.value = Graphics::Components::Picture.new(drawing) unless picture.drawing.same?(drawing)
       end
     end
@@ -77,7 +77,7 @@ module Garnet::Lottie::Scene
 
     # Publishes the player's current drawing.
     def publish : Nil
-      Scene.sync(@entity, @player.drawing.get)
+      Scene.sync(@entity, @player.drawing)
     end
 
     # Moves the playhead to *time* and publishes.
